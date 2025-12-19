@@ -1,0 +1,47 @@
+﻿<UserControl x:Class="MeatFactoryWpfApp.Views.ArchiveView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MeatFactoryWpfApp.Views"
+             xmlns:vm="clr-namespace:MeatFactoryWpfApp.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Архив сотрудников" 
+                   Grid.Row="0"
+                   FontSize="{StaticResource TitleFontSize}" 
+                   FontWeight="Light" 
+                   Foreground="{StaticResource PrimaryBrush}"
+                   HorizontalAlignment="Left"
+                   Margin="10,0,10,15"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,0,10,10">
+            <Button Content="Обновить список" Command="{Binding RefreshCommand}" Style="{StaticResource ModernButton}" Margin="0,0,10,0" Padding="10,5"/>
+            <!-- НОВАЯ КНОПКА -->
+            <Button Content="📜 Просмотр истории" Command="{Binding ViewDetailsCommand}" Style="{StaticResource ModernButton}" Padding="10,5"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="2" 
+                  ItemsSource="{Binding ArchivedEmployees}"
+                  SelectedItem="{Binding SelectedArchiveEmployee}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  Style="{StaticResource ModernDataGrid}"
+                  Margin="10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Номер Архива" Binding="{Binding Archive_ID}" Width="Auto"/>
+                <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                <DataGridTextColumn Header="Дата удаления" Binding="{Binding ArchivedDate, StringFormat='dd.MM.yyyy HH:mm'}" Width="Auto"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,81 @@
+﻿<Window x:Class="MeatFactoryWpfApp.Views.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MeatFactoryWpfApp.Views"
+        mc:Ignorable="d"
+        Title="{Binding Title}" 
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        SizeToContent="Height" 
+        MinWidth="800" MaxWidth="900"
+    Background="{StaticResource BackgroundBrush}">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{Binding Title}" 
+                   Grid.Row="0"
+                   FontSize="{StaticResource TitleFontSize}" 
+                   FontWeight="Light" 
+                   Foreground="{StaticResource PrimaryBrush}"
+                   HorizontalAlignment="Left"
+                   Margin="5,0,0,15"/>
+
+        <GroupBox Grid.Row="1" Header="Данные приказа" Style="{StaticResource ModernGroupBox}">
+            <!-- ИЗМЕНЕНО: StackPanel заменен на Grid с 2 колонками -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Колонка 1 -->
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <Label Content="Номер приказа" Target="{Binding ElementName=txtOrderNumber}" Style="{StaticResource ModernLabel}"/>
+                    <TextBox x:Name="txtOrderNumber" Text="{Binding Order.OrderNumber, UpdateSourceTrigger=PropertyChanged}" MaxLength="50" Style="{StaticResource ModernTextBox}"/>
+
+                    <Label Content="Дата приказа" Target="{Binding ElementName=dpOrderDate}" Style="{StaticResource ModernLabel}"/>
+                    <DatePicker x:Name="dpOrderDate" SelectedDate="{Binding Order.OrderDate, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernDatePicker}"/>
+
+                    <Label Content="Сотрудник" Target="{Binding ElementName=cmbEmployee}" Style="{StaticResource ModernLabel}"/>
+                    <ComboBox x:Name="cmbEmployee"
+                              ItemsSource="{Binding Employees}"
+                              DisplayMemberPath="FullName"
+                              SelectedValuePath="ID_Employee"
+                              SelectedValue="{Binding Order.ID_Employee, UpdateSourceTrigger=PropertyChanged}"
+                              Style="{StaticResource ModernComboBox}"/>
+                </StackPanel>
+
+                <!-- Колонка 2 -->
+                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                    <Label Content="Статус приказа" Target="{Binding ElementName=cmbOrderStatus}" Style="{StaticResource ModernLabel}"/>
+                    <ComboBox x:Name="cmbOrderStatus"
+                              ItemsSource="{Binding OrderStatuses}"
+                              DisplayMemberPath="OrderStatusName"
+                              SelectedValuePath="ID_OrderStatus"
+                              SelectedValue="{Binding Order.ID_OrderStatus, UpdateSourceTrigger=PropertyChanged}"
+                              Style="{StaticResource ModernComboBox}"/>
+
+                    <Label Content="Причина" Target="{Binding ElementName=txtReason}" Style="{StaticResource ModernLabel}"/>
+                    <TextBox x:Name="txtReason" Text="{Binding Order.Reason, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="105" Style="{StaticResource ModernTextBox}"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <TextBlock Grid.Row="2" Text="{Binding ErrorMessage}" Foreground="Red" Margin="0,10,0,0" TextWrapping="Wrap" MinHeight="30"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" Style="{StaticResource ModernButton}" IsDefault="True" MinWidth="80" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Style="{StaticResource CancelButton}" IsCancel="True" MinWidth="80"/>
+        </StackPanel>
+    </Grid>
+</Window>
+

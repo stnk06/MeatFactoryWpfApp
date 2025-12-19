@@ -1,0 +1,49 @@
+﻿<UserControl x:Class="MeatFactoryWpfApp.Views.ReferencesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MeatFactoryWpfApp.Views"
+             xmlns:vm="clr-namespace:MeatFactoryWpfApp.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             d:DataContext="{d:DesignInstance vm:MainViewModel, IsDesignTimeCreatable=False}">
+    <Grid>
+        <!-- 
+        Этот TabControl будет отображать все справочники.
+        DataContext этого View - MainViewModel.
+        Мы привязываем DataContext каждого дочернего UserControl 
+        к соответствующему ViewModel из MainViewModel.
+        -->
+        <TabControl Style="{StaticResource ModernTabControl}">
+            <TabItem Header="Подразделения" Style="{StaticResource ModernTabItem}">
+                <!-- ИСПРАВЛЕНО: Привязка к DepartmentsViewModel -->
+                <local:DepartmentsView DataContext="{Binding DepartmentsViewModel}"/>
+            </TabItem>
+            <TabItem Header="Должности" Style="{StaticResource ModernTabItem}">
+                <!-- ИСПРАВЛЕНО: Привязка к PositionsViewModel -->
+                <local:PositionsView DataContext="{Binding PositionsViewModel}"/>
+            </TabItem>
+            <TabItem Header="Образование" Style="{StaticResource ModernTabItem}">
+                <!-- ИСПРАВЛЕНО: Привязка к EducationViewModel -->
+                <local:EducationView DataContext="{Binding EducationViewModel}"/>
+            </TabItem>
+            <TabItem Header="Типы поощрений" Style="{StaticResource ModernTabItem}">
+                <!-- ИСПРАВЛЕНО: Привязка к TypeEncouragementViewModel -->
+                <local:TypeEncouragementView DataContext="{Binding TypeEncouragementViewModel}"/>
+            </TabItem>
+            <TabItem Header="Типы отпусков" Style="{StaticResource ModernTabItem}">
+                <!-- ИСПРАВЛЕНО: Привязка к TypeVacationViewModel -->
+                <local:TypeVacationView DataContext="{Binding TypeVacationViewModel}"/>
+            </TabItem>
+            <TabItem Header="Типы переводов" Style="{StaticResource ModernTabItem}">
+                <!-- ИСПРАВЛЕНО: Привязка к TypeTransferViewModel -->
+                <local:TypeTransferView DataContext="{Binding TypeTransferViewModel}"/>
+            </TabItem>
+            <TabItem Header="Статусы приказов" Style="{StaticResource ModernTabItem}">
+                <!-- ИСПРАВЛЕНО: Привязка к OrderStatusViewModel -->
+                <local:OrderStatusView DataContext="{Binding OrderStatusViewModel}"/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

@@ -1,0 +1,208 @@
+﻿<UserControl x:Class="MeatFactoryWpfApp.Views.HelpView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="1000"
+             Background="{StaticResource BackgroundBrush}">
+
+    <Grid>
+        <FlowDocumentScrollViewer VerticalScrollBarVisibility="Auto">
+            <FlowDocument FontFamily="Segoe UI" FontSize="14" PagePadding="40" TextAlignment="Left" IsOptimalParagraphEnabled="True" IsHyphenationEnabled="True">
+
+                <!-- ЗАГОЛОВОК -->
+                <Paragraph FontSize="28" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" TextAlignment="Center" Margin="0,0,0,20">
+                    Руководство пользователя
+                </Paragraph>
+                <Paragraph FontSize="16" FontStyle="Italic" TextAlignment="Center" Margin="0,0,0,30" Foreground="Gray">
+                    Система кадрового учета
+                </Paragraph>
+
+                <!-- РАЗДЕЛ 1: ВВЕДЕНИЕ -->
+                <Paragraph FontSize="20" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}" BorderThickness="0,0,0,1" BorderBrush="#DDDDDD" Padding="0,0,0,5" Margin="0,20,0,10">
+                    1. Навигация и интерфейс
+                </Paragraph>
+                <Paragraph Margin="0,0,0,10">
+                    Приложение разделено на логические блоки для удобства работы.
+                </Paragraph>
+                <List MarkerStyle="Disc" Margin="10,0,0,10">
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Главное меню (слева):</Bold> Доступ ко всем таблицам и отчетам.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Рабочая область (центр):</Bold> Таблицы с данными, формы добавления и редактирования.
+                        </Paragraph>
+                    </ListItem>
+                </List>
+                <Paragraph FontWeight="Bold" Margin="0,10,0,5">Горячие клавиши:</Paragraph>
+                <List MarkerStyle="Box" Margin="10,0,0,10">
+                    <ListItem>
+                        <Paragraph>Стрелка
+                            <Bold>→</Bold> : Следующий раздел
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>Стрелка
+                            <Bold>←</Bold> : Предыдущий раздел
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>F1</Bold> : Справка
+                        </Paragraph>
+                    </ListItem>
+                </List>
+
+                <!-- РАЗДЕЛ 2: СОТРУДНИКИ -->
+                <Paragraph FontSize="20" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}" BorderThickness="0,0,0,1" BorderBrush="#DDDDDD" Padding="0,0,0,5" Margin="0,30,0,10">
+                    2. Работа с сотрудниками
+                </Paragraph>
+                <Paragraph Margin="0,0,0,10">
+                    Модуль "Сотрудники" — это база данных всего персонала.
+                </Paragraph>
+                <Paragraph FontWeight="Bold" Margin="0,5,0,0">Ключевые функции:</Paragraph>
+                <List MarkerStyle="Circle" Margin="10,0,0,10">
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Авто-форматирование:</Bold> При вводе телефона просто пишите цифры (например, 9001234567). Система сама превратит их в формат +7 (900) 123-45-67.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Умный поиск:</Bold> Поле поиска ищет сразу по ФИО, телефону и Email, подсвечивая найденное желтым цветом.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Валидация:</Bold> Система не даст сохранить сотрудника моложе 16 лет или с пустыми обязательными полями.
+                        </Paragraph>
+                    </ListItem>
+                </List>
+
+                <!-- РАЗДЕЛ 3: ПРИКАЗЫ -->
+                <Paragraph FontSize="20" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}" BorderThickness="0,0,0,1" BorderBrush="#DDDDDD" Padding="0,0,0,5" Margin="0,30,0,10">
+                    3. Приказы и документы
+                </Paragraph>
+                <Paragraph Margin="0,0,0,10">
+                    Все кадровые действия (прием, увольнение, отпуск) проводятся через приказы.
+                </Paragraph>
+                <List MarkerStyle="Decimal" Margin="10,0,0,10">
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Создание:</Bold> Нажмите "Добавить", выберите сотрудника и укажите тип приказа.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Печать в Word:</Bold> Выберите приказ в списке и нажмите кнопку "Сформировать приказ (Word)". Будет создан файл .doc с официальным форматированием по ГОСТ.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold Foreground="Red">Удаление:</Bold> Будьте осторожны! Удаление приказа удалит и связанное с ним событие (например, запись об отпуске).
+                        </Paragraph>
+                    </ListItem>
+                </List>
+
+                <!-- РАЗДЕЛ 4: КАДРОВЫЕ МЕРОПРИЯТИЯ -->
+                <Paragraph FontSize="20" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}" BorderThickness="0,0,0,1" BorderBrush="#DDDDDD" Padding="0,0,0,5" Margin="0,30,0,10">
+                    4. Кадровые мероприятия
+                </Paragraph>
+
+                <!-- Вместо таблицы используем список с заголовками для компактности -->
+                <List MarkerStyle="None" Margin="0,0,0,10">
+                    <ListItem>
+                        <Paragraph Margin="0,5,0,0">
+                            <Bold FontSize="16" Foreground="{StaticResource PrimaryBrush}">4.1. Прием на работу</Bold>
+                        </Paragraph>
+                        <Paragraph Margin="15,2,0,5">Регистрация нового сотрудника. Обязательно выберите Подразделение и Должность из справочников.</Paragraph>
+                    </ListItem>
+
+                    <ListItem>
+                        <Paragraph Margin="0,10,0,0">
+                            <Bold FontSize="16" Foreground="{StaticResource PrimaryBrush}">4.2. Отпуска</Bold>
+                        </Paragraph>
+                        <Paragraph Margin="15,2,0,5">Планирование и учет отпусков. Используйте фильтр по датам, чтобы увидеть, кто сейчас в отпуске.</Paragraph>
+                    </ListItem>
+
+                    <ListItem>
+                        <Paragraph Margin="0,10,0,0">
+                            <Bold FontSize="16" Foreground="{StaticResource PrimaryBrush}">4.3. Переводы</Bold>
+                        </Paragraph>
+                        <Paragraph Margin="15,2,0,5">Перемещение сотрудника между отделами. Сохраняется история "Откуда" и "Куда".</Paragraph>
+                    </ListItem>
+
+                    <ListItem>
+                        <Paragraph Margin="0,10,0,0">
+                            <Bold FontSize="16" Foreground="{StaticResource PrimaryBrush}">4.4. Больничные</Bold>
+                        </Paragraph>
+                        <Paragraph Margin="15,2,0,5">Регистрация листков нетрудоспособности. В поле "Документ" укажите номер электронного больничного.</Paragraph>
+                    </ListItem>
+
+                    <ListItem>
+                        <Paragraph Margin="0,10,0,0">
+                            <Bold FontSize="16" Foreground="{StaticResource PrimaryBrush}">4.5. Поощрения</Bold>
+                        </Paragraph>
+                        <Paragraph Margin="15,2,0,5">Премии и награды. Сумма указывается в рублях.</Paragraph>
+                    </ListItem>
+
+                    <ListItem>
+                        <Paragraph Margin="0,10,0,0">
+                            <Bold FontSize="16" Foreground="{StaticResource PrimaryBrush}">4.6. Увольнения</Bold>
+                        </Paragraph>
+                        <Paragraph Margin="15,2,0,5">Расторжение договора. Можно указать сумму компенсации за неиспользованный отпуск.</Paragraph>
+                    </ListItem>
+                </List>
+
+                <!-- РАЗДЕЛ 5: ОТЧЕТЫ -->
+                <Paragraph FontSize="20" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}" BorderThickness="0,0,0,1" BorderBrush="#DDDDDD" Padding="0,0,0,5" Margin="0,30,0,10">
+                    5. Аналитика и отчеты
+                </Paragraph>
+                <Paragraph Margin="0,0,0,10">
+                    В разделе "Отчеты" доступны готовые аналитические сводки:
+                </Paragraph>
+                <List MarkerStyle="Square" Margin="10,0,0,10">
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Активность сотрудников:</Bold> Кто чаще всего ходит в отпуск или болеет.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Анализ поощрений:</Bold> Сколько денег выплачено в виде премий.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Анализ отсутствия:</Bold> Сравнение отделов по количеству пропущенных дней.
+                        </Paragraph>
+                    </ListItem>
+                </List>
+                <Paragraph FontStyle="Italic" Margin="10,5,0,0">
+                    Все отчеты можно экспортировать в PDF для печати.
+                </Paragraph>
+
+                <!-- РАЗДЕЛ 6: FAQ -->
+                <Paragraph FontSize="20" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}" BorderThickness="0,0,0,1" BorderBrush="#DDDDDD" Padding="0,0,0,5" Margin="0,30,0,10">
+                    6. Частые вопросы (FAQ)
+                </Paragraph>
+
+                <Paragraph FontWeight="Bold" Margin="0,5,0,0">В: Не удается удалить сотрудника, ошибка БД.</Paragraph>
+                <Paragraph Margin="0,0,0,10">О: Сотрудник используется в приказах. Сначала удалите приказы, связанные с ним.</Paragraph>
+
+                <Paragraph FontWeight="Bold" Margin="0,5,0,0">В: Как добавить новую должность?</Paragraph>
+                <Paragraph Margin="0,0,0,10">О: Зайдите в раздел "Справочники" -> "Должности" и нажмите "Добавить".</Paragraph>
+
+                <!-- ПОДВАЛ -->
+                <Paragraph TextAlignment="Right" Margin="0,40,0,0" Foreground="Gray" FontSize="12">
+                    Служба технической поддержки ООО ТД "БМК" © 2025
+                </Paragraph>
+
+            </FlowDocument>
+        </FlowDocumentScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,38 @@
+﻿<Window x:Class="MeatFactoryWpfApp.Views.PositionEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MeatFactoryWpfApp.Views"
+        mc:Ignorable="d"
+        Title="{Binding Title}" Height="250" Width="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <Label Content="Название должности" Target="{Binding ElementName=txtName}"/>
+            <TextBox x:Name="txtName" Text="{Binding Position.Name_Position, UpdateSourceTrigger=PropertyChanged}" MaxLength="100"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0,10,0,0">
+            <Label Content="Оклад" Target="{Binding ElementName=txtSalary}"/>
+            <TextBox x:Name="txtSalary" Text="{Binding SalaryString, UpdateSourceTrigger=PropertyChanged}"/>
+            <!-- Используем SalaryString для валидации -->
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Text="{Binding ErrorMessage}" Foreground="Red" Margin="0,5,0,0" TextWrapping="Wrap" VerticalAlignment="Top"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" IsDefault="True" MinWidth="80" Margin="0,0,10,0"/>
+            <Button Content="Отмена" IsCancel="True" MinWidth="80"/>
+        </StackPanel>
+    </Grid>
+</Window>

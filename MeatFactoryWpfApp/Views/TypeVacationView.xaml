@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="MeatFactoryWpfApp.Views.TypeVacationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MeatFactoryWpfApp.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Добавить" Command="{Binding AddCommand}" Margin="0,0,10,0" Padding="10,5"/>
+            <Button Content="Изменить" Command="{Binding EditCommand}" CommandParameter="{Binding SelectedTypeVacation}" Margin="0,0,10,0" Padding="10,5"/>
+            <Button Content="Удалить" Command="{Binding DeleteCommand}" CommandParameter="{Binding SelectedTypeVacation}" Padding="10,5"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding TypeVacations}"
+                  SelectedItem="{Binding SelectedTypeVacation}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Номер" Binding="{Binding ID_TypeVacation}" Width="Auto"/>
+                <DataGridTextColumn Header="Тип отпуска" Binding="{Binding TypeVacationName}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,37 @@
+﻿<Window x:Class="MeatFactoryWpfApp.Views.DepartmentEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MeatFactoryWpfApp.Views"
+        mc:Ignorable="d"
+        Title="{Binding Title}" Height="220" Width="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Grid>
+        <StackPanel VerticalAlignment="Center" Margin="20">
+            <Label Content="Название подразделения:" Style="{StaticResource ModernLabel}"/>
+            <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding Department.Name_Department, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" Margin="0,5,0,0" TextWrapping="Wrap" MinHeight="20"/>
+
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <!-- 
+                ИСПРАВЛЕНО: 
+                Убран обработчик Click="SaveButton_Click" и заменен на Command.
+                Применены стили ModernButton и CancelButton.
+                -->
+                <Button Content="Сохранить" 
+                        Style="{StaticResource ModernButton}" 
+                        IsDefault="True" 
+                        Command="{Binding SaveCommand}"/>
+                <Button Content="Отмена" 
+                        Style="{StaticResource CancelButton}" 
+                        IsCancel="True" 
+                        Margin="10,0,0,0"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
